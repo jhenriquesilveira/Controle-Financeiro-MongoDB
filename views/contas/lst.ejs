@@ -1,0 +1,115 @@
+<%- include("../partials/cabecalho") %>
+    
+    <div class="container mt-3 flex-grow-1 py-4">
+        <div class="row">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                  <div class="d-flex col-auto align-items-center me-5">
+                    <i class="bi bi-wallet2 fs-2 me-1"  aria-hidden="true"></i>
+                    <h2 class="fw-bold mb-0">Contas</h2>     
+                  </div>  
+                  <p class="text-secondary mb-0">Gerencie suas contas e os saldos respectivos</p>            
+                </div>                
+                <div>
+                    <button class="btn btn-success" id="btnNovaConta"><i class="bi bi-plus"></i>Nova Conta</button>
+                </div>
+            </div>                
+        </div>
+
+   <!-- CONTAS SÃO INSERIDAS NESTA DIV. DEIXAR VAZIA -->
+  <div class="row mt-4" id="listaContas">
+      <% contas.forEach(conta => { %>
+        <div class="col-lg-4 col-md-6 mb-3">
+            <div class="card border-0 shadow-sm card-conta">
+                <div class="card-body">
+
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+
+                        <div class="bg-primary-subtle text-primary rounded-3 d-flex align-items-center justify-content-center ms-3"
+                             style="width: 55px; height: 55px;">
+                            <i class="bi fs-4 icone-conta" data-tipo="<%= conta.tipo %>"></i>
+                        </div>
+
+                        <div>
+                            <button class="btn btn-sm btn-outline-primary me-1"
+                                    data-edit-conta="<%= conta._id %>"
+                                    aria-label="Editar conta">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-danger"
+                                    data-delete-conta="<%= conta._id %>"
+                                    aria-label="Excluir conta">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <div class="ms-3">
+                        <h5 class="fw-bold mb-1">
+                            <%= conta.nome %>
+                        </h5>
+
+                        <p class="text-secondary mb-4">
+                            <%= conta.tipo %>
+                        </p>
+
+                        <p class="text-secondary mb-1">Saldo atual:</p>
+
+                        <h4 class="fw-bold text-primary mb-0">
+                            R$ <%= (conta.saldoInicial || 0).toLocaleString("pt-BR", {
+                                minimumFractionDigits: 2
+                            }) %>
+                        </h4>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+      <% }) %>
+  </div>
+
+        <div class="modal fade" id="modalCadastrarConta" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                  <form action="/contas/salvar" method="post" id="formConta" >
+                      <div class="modal-header">
+                          <h5 class="modal-title">Cadastrar Conta</h5>
+                          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                      </div>
+                      <div class="modal-body">
+                          <input type="hidden" id="contaId">
+                          <div class="mb-3">
+                              <label class="form-label" for="nome">Nome</label>
+                              <input id="nomee" class="form-control" name="nome" placeholder="Ex.: Conta corrente" required>
+                          </div>
+                          <div class="mb-3">
+                              <label class="form-label" for="tipo">Tipo</label>
+                              <select id="tipo" name="tipo" class="form-select" required>
+                                  <option value="Corrente">Conta corrente</option>
+                                  <option value="Poupanca">Poupança</option>
+                                  <option value="Carteira">Carteira</option>
+                                  <option value="Cartao">Investimento</option>                                  
+                                  <option value="Outro">Outro</option>
+                              </select>
+                          </div>                         
+                          <div>
+                              <label class="form-label" for="saldoInicial">Saldo inicial (R$)</label>
+                              <input id="saldoInicial" name="saldoInicial" type="number" class="form-control" step="0.01" min="0.01" placeholder="0.00" required>
+                          </div>                
+                      </div>
+                      <div class="modal-footer">
+                          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                          <button type="submit" class="btn btn-primary">Salvar</button>
+                      </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/js/contas.js"></script>
+
+<%- include("../partials/rodape") %>
