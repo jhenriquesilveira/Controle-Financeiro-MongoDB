@@ -1,0 +1,88 @@
+
+<%- include("../partials/cabecalho") %>
+
+<div class="container mt-3 flex-grow-1 py-4">
+
+    <!-- Cabeçalho -->
+    <div class="mb-4">
+        <div class="d-flex align-items-center mb-2">
+            <i class="bi bi-tags fs-2 me-2" aria-hidden="true"></i>
+            <h2 class="fw-bold mb-0">Editar Categoria</h2>
+        </div>
+
+        <p class="text-secondary mb-0">
+            Altere os dados da categoria.
+        </p>
+    </div>
+
+    <!-- Formulário -->
+    <div class="row">
+        <div class="col-lg-6 col-md-8">
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+
+                    <form action="/categorias/atualizar/<%= categoria._id %>"
+                        method="POST">
+
+                        <div class="mb-3">
+                            <label class="form-label" for="nome">
+                                Nome da categoria
+                            </label>
+
+                            <input
+                                type="text"
+                                id="nome"
+                                name="nome"
+                                class="form-control"
+                                value="<%= categoria.nome %>"
+                                placeholder="Ex.: Alimentação"
+                                required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label" for="tipo">
+                                Tipo de categoria
+                            </label>
+
+                            <select id="tipo" name="tipo"
+                                class="form-select" required>
+
+                                <option value="receita"
+                                    <%= categoria.tipo === 'receita' ? 'selected' : '' %>>
+                                    Receita
+                                </option>
+
+                                <option value="despesa"
+                                    <%= categoria.tipo === 'despesa' ? 'selected' : '' %>>
+                                    Despesa
+                                </option>
+
+                            </select>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2">
+
+                            <button type="button" class="btn btn-secondary"
+                                onclick="window.location.href='/categorias/lst'">
+                                Cancelar
+                            </button>
+
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-lg me-1"></i>
+                                Salvar alterações
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<%- include("../partials/rodape") %>

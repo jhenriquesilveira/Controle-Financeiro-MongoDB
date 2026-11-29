@@ -1,6 +1,6 @@
 import express from "express"
 import Conta from "./models/contas.js"
-//import Instrumento from "./models/instrumento.js"
+import Categoria from "./models/categorias.js"
 
 const app = express()
 app.use(express.urlencoded({extended: true}))
@@ -13,7 +13,9 @@ app.get('/', (req,res)=>{
     res.render("index")
 })
 
+//--------------------------------------------------------------------------------------------
 //rotas para CONTAS
+//--------------------------------------------------------------------------------------------
 
 //listar
 app.get('/contas/lst', async (req, res)=>{
@@ -45,6 +47,45 @@ app.post('/contas/atualizar/:id', async (req, res) => {
 //Excluir
 app.post('/contas/excluir/:id', async (req, res) => {
     await Conta.findByIdAndDelete(req.params.id)
+     res.sendStatus(200);
+})
+
+//--------------------------------------------------------------------------------------------
+//rotas para CATEGORIAS
+//--------------------------------------------------------------------------------------------
+
+//listar
+app.get('/categorias/lst', async (req, res)=>{
+    const tipo = req.query.tipo || ''
+    const filtro = tipo ? { tipo } : {}
+    const categorias = await Categoria.find(filtro)
+        .collation({ locale: "pt", strength: 1 })
+        .sort({ nome: 1 });
+     res.render('categorias/lst', {categorias: categorias, tipoSelecionado: tipo});
+})
+
+// Cadastrar
+app.post('/categorias/salvar', async (req, res) => {    
+        const {nome, tipo} = req.body    
+        await Categoria.create({nome, tipo})
+        res.redirect("/categorias/lst")  
+})
+
+// Atualizar
+app.get('/categorias/editar/:id', async (req, res) => {    
+        const categoria = await Categoria.findById(req.params.id)
+        res.render('categorias/editar', { categoria })
+})
+
+app.post('/categorias/atualizar/:id', async (req, res) => {
+    const { nome, tipo } = req.body
+    await Categoria.findByIdAndUpdate(req.params.id, {nome, tipo})
+    res.redirect('/categorias/lst')
+})
+
+//Excluir
+app.post('/categorias/excluir/:id', async (req, res) => {
+    await Categoria.findByIdAndDelete(req.params.id)
      res.sendStatus(200);
 })
 
