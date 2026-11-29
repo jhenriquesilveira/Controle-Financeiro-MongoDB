@@ -8,8 +8,21 @@
                     <i class="bi bi-wallet2 fs-2 me-1"  aria-hidden="true"></i>
                     <h2 class="fw-bold mb-0">Contas</h2>     
                   </div>  
-                  <p class="text-secondary mb-0">Gerencie suas contas e os saldos respectivos</p>            
-                </div>                
+                  <p class="text-secondary">Gerencie suas contas e os saldos respectivos</p>  
+                  <form action="/contas/lst" method="GET" class="mt-2">
+                    <label class="form-label mb-1" for="filtroTipo">Filtrar por tipo</label>
+                    <select id="filtroTipo" name="tipo" class="form-select mt-0" onchange="this.form.submit()">
+                        <option value="" selected>Todas as contas</option>
+                        <option value="Corrente" <%= tipoSelecionado === 'Corrente' ? 'selected' : '' %>>Conta corrente</option>
+                        <option value="Poupanca" <%= tipoSelecionado === 'Poupanca' ? 'selected' : '' %>>Poupança</option>
+                        <option value="Carteira" <%= tipoSelecionado === 'Carteira' ? 'selected' : '' %>>Carteira</option>
+                        <option value="Cartao" <%= tipoSelecionado === 'Cartao' ? 'selected' : '' %>>Cartão</option>
+                        <option value="Investimento" <%= tipoSelecionado === 'Investimento' ? 'selected' : '' %>>Investimento</option>
+                        <option value="Outro" <%= tipoSelecionado === 'Outro' ? 'selected' : '' %>>Outro</option>
+                    </select>
+                  </form>        
+                </div>       
+
                 <div>
                     <button class="btn btn-success" id="btnNovaConta"><i class="bi bi-plus"></i>Nova Conta</button>
                 </div>
@@ -83,7 +96,7 @@
                           <input type="hidden" id="contaId">
                           <div class="mb-3">
                               <label class="form-label" for="nome">Nome</label>
-                              <input id="nomee" class="form-control" name="nome" placeholder="Ex.: Conta corrente" required>
+                              <input id="nome" class="form-control" name="nome" placeholder="Ex.: Conta corrente" required>
                           </div>
                           <div class="mb-3">
                               <label class="form-label" for="tipo">Tipo</label>
@@ -91,7 +104,8 @@
                                   <option value="Corrente">Conta corrente</option>
                                   <option value="Poupanca">Poupança</option>
                                   <option value="Carteira">Carteira</option>
-                                  <option value="Cartao">Investimento</option>                                  
+                                  <option value="Cartao">Cartão</option>  
+                                  <option value="Investimento">Investimento</option>                  
                                   <option value="Outro">Outro</option>
                               </select>
                           </div>                         

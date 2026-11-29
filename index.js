@@ -17,16 +17,29 @@ app.get('/', (req,res)=>{
 
 //listar
 app.get('/contas/lst', async (req, res)=>{
-    const contas = await Conta.find()
-    res.render("contas/lst", {contas})
+    const tipo = req.query.tipo || ''
+    const filtro = tipo ? { tipo } : {}
+    const contas = await Conta.find(filtro)
+    res.render('contas/lst', {contas, tipoSelecionado: tipo})
 })
 
 // Cadastrar
 app.post('/contas/salvar', async (req, res) => {    
-        const {nome, tipo, saldoInicial} = req.body       
-
+        const {nome, tipo, saldoInicial} = req.body    
         await Conta.create({nome, tipo, saldoInicial})
         res.redirect("/contas/lst")  
+})
+
+// Atualizar
+app.get('/contas/editar/:id', async (req, res) => {    
+        const conta = await Conta.findById(req.params.id)
+        res.render('contas/editar', { conta })
+})
+
+app.post('/contas/atualizar/:id', async (req, res) => {
+    const { nome, tipo, saldoInicial } = req.body
+    await Conta.findByIdAndUpdate(req.params.id, {nome, tipo, saldoInicial})
+    res.redirect('/contas/lst')
 })
 
 //Excluir

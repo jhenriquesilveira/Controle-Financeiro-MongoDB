@@ -28,6 +28,13 @@ document.querySelectorAll("[data-delete-conta]").forEach(botao => {
     })
 })
 
+document.querySelectorAll("[data-edit-conta]").forEach(botao => {
+    botao.addEventListener("click", () => {
+        const id = botao.dataset.editConta
+        window.location.href = `/contas/editar/${id}`
+    })
+})
+
 async function excluirConta(id) {
     if (!confirm("Deseja realmente excluir esta conta?")) return;
    
