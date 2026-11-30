@@ -30,8 +30,65 @@ function formatarMoeda(valor) {
     return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
 }
 
-app.get('/', (req,res)=>{
-    res.render("index")
+app.get('/', async (req, res) => {
+    const hoje = new Date()
+    const primeiroMes = new Date(Date.UTC(hoje.getUTCFullYear(), hoje.getUTCMonth() - 11, 1))
+    const proximoMes = new Date(Date.UTC(hoje.getUTCFullYear(), hoje.getUTCMonth() + 1, 1))
+    const meses = Array.from({ length: 12 }, (_, indice) =>
+        new Date(Date.UTC(hoje.getUTCFullYear(), hoje.getUTCMonth() - 11 + indice, 1))
+    )
+
+    const totaisMensais = await Lancamento.aggregate([
+        { $match: { data: { $gte: primeiroMes, $lt: proximoMes } } },
+        {
+            $group: {
+                _id: {
+                    mes: { $dateToString: { format: "%Y-%m", date: "$data", timezone: "UTC" } },
+                    tipo: "$tipo"
+                },
+                total: { $sum: "$valor" }
+            }
+        }
+    ])
+    const totaisPorMes = new Map()
+    for (const { _id, total } of totaisMensais) {
+        const valores = totaisPorMes.get(_id.mes) || { receitas: 0, despesas: 0 }
+        valores[_id.tipo === "receita" ? "receitas" : "despesas"] = total
+        totaisPorMes.set(_id.mes, valores)
+    }
+    const chaveMesAtual = `${hoje.getUTCFullYear()}-${String(hoje.getUTCMonth() + 1).padStart(2, "0")}`
+    const resumoMensal = totaisPorMes.get(chaveMesAtual) || { receitas: 0, despesas: 0 }
+    const mesAtualLabel = hoje.toLocaleDateString("pt-BR", {
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC"
+    })
+
+    const graficoMensal = {
+        labels: meses.map(mes => mes.toLocaleDateString("pt-BR", {
+            month: "short",
+            year: "2-digit",
+            timeZone: "UTC"
+        })),
+        receitas: [],
+        despesas: [],
+        saldo: []
+    }
+    for (const mes of meses) {
+        const chave = `${mes.getUTCFullYear()}-${String(mes.getUTCMonth() + 1).padStart(2, "0")}`
+        const valores = totaisPorMes.get(chave) || { receitas: 0, despesas: 0 }
+        graficoMensal.receitas.push(valores.receitas)
+        graficoMensal.despesas.push(valores.despesas)
+        graficoMensal.saldo.push(valores.receitas - valores.despesas)
+    }
+
+    const categorias = await Categoria.find()
+        .collation({ locale: "pt", strength: 1 })
+        .sort({ nome: 1 })
+        .lean()
+    const contas = await Conta.find().sort({ nome: 1 }).lean()
+
+    res.render("index", { graficoMensal, resumoMensal, mesAtualLabel, categorias, contas })
 })
 
 //--------------------------------------------------------------------------------------------
