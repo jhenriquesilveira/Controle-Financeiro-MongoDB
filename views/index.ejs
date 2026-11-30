@@ -6,99 +6,88 @@
                 <h2 class="fw-bold mb-0">Dashboard</h2>
                 <p>Resumo financeiro</p>
             </div>
-            <div class="col-auto">
-                <div class="position-relative">
-                    <i class="bi bi-calendar3 position-absolute top-50 start-0 translate-middle-y ms-2" aria-hidden="true"></i>               
-                    <select id="formDashboardmes" class="form-select form-select-sm ps-5" aria-label="Selecionar mês e ano para filtrar os lançamentos">                        
-                    </select>
-                </div>
-            </div>
         </div>
-        <div class="row mt-1">
-            <!--RECEITAS-->
-            <div class="col-lg-4 col-md-6 col-sm-12 mb-2"> 
-                <div class="card shadow-sm border-0 card-receitas">
-                    <div class="card-body py-1">
-                        <div class="d-flex align-items-center">
-                            <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
-                                <i class="bi bi-arrow-up fs-1"></i>
-                            </div>                            
-                            <div class="ms-3">
-                                <h6 class="fw-bold mb1 text-success">Receitas</h6>
-                                <h3 class="fw-bold mb-0 text-success" id="Receita_total">R$0,00</h3>
-                                <p>Total de receitas</p>
-                            </div>                            
+        <section class="mb-4" aria-labelledby="resumoMensalTitulo">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h2 id="resumoMensalTitulo" class="h5 fw-bold mb-1">Resumo do mês</h2>
+                    <p class="text-secondary mb-0"><%= mesAtualLabel %></p>
+                </div>
+                <a href="/lancamentos/lst" class="btn btn-outline-primary btn-sm"><i class="bi bi-eye me-1"></i> Ver todos</a>
+            </div>
+            <div class="row g-3">
+                <div class="col-12 col-md-4">
+                    <article class="card h-100 shadow-sm border-0 card-receitas">
+                        <div class="card-body d-flex align-items-center gap-3">
+                            <span class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 64px; height: 64px;" aria-hidden="true">
+                                <i class="bi bi-arrow-up fs-2"></i>
+                            </span>
+                            <div>
+                                <h3 class="h6 fw-bold text-success mb-1">Receitas</h3>
+                                <p class="h3 fw-bold text-success mb-0"><%= resumoMensal.receitas.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) %></p>
+                                <p class="small text-secondary mb-0">Total recebido no mês</p>
+                            </div>
                         </div>
-                        
-                    </div>
-                </div>            
-            </div>
-            <!--DESPESAS-->
-            <div class="col-lg-4 col-md-6 col-sm-12 mb-2"> 
-                <div class="card shadow-sm border-0 card-despesas">
-                    <div class="card-body py-1">
-                        <div class="d-flex align-items-center">
-                            <div class="bg-danger text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
-                                <i class="bi bi-arrow-down fs-1"></i>
+                    </article>
+                </div>
+                <div class="col-12 col-md-4">
+                    <article class="card h-100 shadow-sm border-0 card-despesas">
+                        <div class="card-body d-flex align-items-center gap-3">
+                            <span class="bg-danger text-white rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 64px; height: 64px;" aria-hidden="true">
+                                <i class="bi bi-arrow-down fs-2"></i>
+                            </span>
+                            <div>
+                                <h3 class="h6 fw-bold text-danger mb-1">Despesas</h3>
+                                <p class="h3 fw-bold text-danger mb-0"><%= resumoMensal.despesas.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) %></p>
+                                <p class="small text-secondary mb-0">Total gasto no mês</p>
                             </div>
-                            <div class="ms-3">
-                                <h6 class="fw-bold mb1 text-danger">Despesas</h6>
-                                <h3 class="fw-bold mb-0 text-danger" id="Despesa_total">R$0,00</h3>
-                                <p>Total de despesas</p>
-                            </div>                            
-                        </div>                        
-                    </div>
-                </div>            
-            </div>
-            <!--SALDO-->
-            <div class="col-lg-4 col-md-6 col-sm-12 mb-2"> 
-                <div class="card shadow-sm border-0 card-saldo">
-                    <div class="card-body py-1">
-                        <div class="d-flex align-items-center">
-                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
-                                <i class="bi bi-currency-dollar fs-1"></i>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-12 col-md-4">
+                    <article class="card h-100 shadow-sm border-0 card-saldo">
+                        <div class="card-body d-flex align-items-center gap-3">
+                            <span class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 64px; height: 64px;" aria-hidden="true">
+                                <i class="bi bi-currency-dollar fs-2"></i>
+                            </span>
+                            <div>
+                                <h3 class="h6 fw-bold text-primary mb-1">Saldo</h3>
+                                <p class="h3 fw-bold text-primary mb-0"><%= (resumoMensal.receitas - resumoMensal.despesas).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) %></p>
+                                <p class="small text-secondary mb-0">Receitas menos despesas no mês</p>
                             </div>
-                            <div class="ms-3">
-                                <h6 class="fw-bold mb1 text-primary">Saldo</h6>
-                                <h3 class="fw-bold mb-0 text-primary" id="Saldo_total">R$0,00</h3>
-                                <p>Receitas - Despesas</p>
-                            </div>                            
-                        </div>                        
-                    </div>
-                </div>            
-            </div>
-        </div>
-        <!-- GRÁFICOS -->
-        <div class="row mt-1">
-            <div class="col-lg-4 col-md-6 col-sm-12 mb-2">
-                <div class="card shadow-sm h-100">
-                    <div class="card-body">
-                        <h5 class="card-title">Despesas por categoria</h5>
-                        <canvas id="graficoCategorias"></canvas>
-                    </div>
+                        </div>
+                    </article>
                 </div>
             </div>
-        </div>
+        </section>
+
+        <section class="card shadow-sm mb-4" aria-labelledby="graficoMensalTitulo">
+            <div class="card-body">
+                <h2 id="graficoMensalTitulo" class="h5 card-title">Receitas, despesas e saldo por mês</h2>
+                <div style="height: 360px">
+                    <canvas id="graficoMensal" role="img" aria-label="Gráfico mensal de receitas, despesas e saldo"></canvas>
+                </div>
+            </div>
+        </section>
 
         <section class="card mb-4 mt-3">
             <div class="card-header bg-white border-bottom-0 pt-3 px-4 card-header-tema">
                 <h2 class="h5 mb-0">Novo lançamento</h2>
             </div>
-            <div class="card-body px-4">               
-                <form id="formDashboardLancamento">
-                    <input type="hidden" id="lancamentoId">
+            <div class="card-body px-4">
+                <form id="formDashboardLancamento" action="/lancamentos/salvar" method="POST">
                     <div class="row g-3">
                         <div class="col-lg-3">
                             <label for="dashDescricao" class="form-label">Descrição</label>
-                            <input id="dashDescricao" class="form-control" placeholder="Ex.: Salário, supermercado..." required>
+                            <input id="dashDescricao" name="descricao" class="form-control" placeholder="Ex.: Salário, supermercado..." required>
                         </div>
                         <div class="col-lg-2">
                             <label for="dashValor" class="form-label">Valor (R$)</label>
-                            <input id="dashValor" step="0.01" type="number" min="0" class="form-control" placeholder="0.00" required>
+                            <input id="dashValor" name="valor" step="0.01" type="number" min="0.01" class="form-control" placeholder="0.00" required>
                         </div>
                         <div class="col-lg-2">
                             <label for="dashTipo" class="form-label">Tipo</label>
-                            <select id="dashTipo" class="form-select" required>
+                            <select id="dashTipo" name="tipo" class="form-select" required>
                                 <option value="">Selecione</option>
                                 <option value="receita">Receita</option>
                                 <option value="despesa">Despesa</option>
@@ -106,19 +95,29 @@
                         </div>
                         <div class="col-lg-2">
                             <label for="dashCategoria" class="form-label">Categoria</label>
-                            <select id="dashCategoria" class="form-select" required></select>
+                            <select id="dashCategoria" name="categoria" class="form-select" required>
+                                <option value="" selected disabled>Selecione</option>
+                                <% categorias.forEach(categoria => { %>
+                                    <option value="<%= categoria._id %>" data-tipo="<%= categoria.tipo %>"><%= categoria.nome %></option>
+                                <% }) %>
+                            </select>
                         </div>
                         <div class="col-lg-3">
                             <label for="dashConta" class="form-label">Conta</label>
-                            <select id="dashConta" class="form-select" required></select>
+                            <select id="dashConta" name="conta" class="form-select" required>
+                                <option value="" selected disabled>Selecione</option>
+                                <% contas.forEach(conta => { %>
+                                    <option value="<%= conta._id %>"><%= conta.nome %></option>
+                                <% }) %>
+                            </select>
                         </div>
                         <div class="col-lg-2">
                             <label for="dashData" class="form-label">Data</label>
-                            <input id="dashData" type="date" class="form-control" required>
+                            <input id="dashData" name="data" type="date" class="form-control" required>
                         </div>
                         <div class="col-lg-7">
                             <label for="dashObservacao" class="form-label">Observação</label>
-                            <input id="dashObservacao" class="form-control" placeholder="Informação opcional">
+                            <input id="dashObservacao" name="observacao" class="form-control" placeholder="Informação opcional">
                         </div>
                         <div class="col-lg-3 d-flex align-items-end">
                             <button class="btn btn-success w-100" type="submit">
@@ -126,34 +125,58 @@
                             </button>
                         </div>
                     </div>
-                </form>                              
-            </div>
-        </section>
-
-        <section class="card">
-            <div class="card-header bg-white d-flex justify-content-between align-items-center pt-4 px-4 card-header-tema">
-                <h2 class="h5 mb-0">Dez últimos lançamentos</h2>
-                <a href="/lancamentos/lst" class="btn btn-outline-primary btn-sm"><i class="bi bi-eye me-1"></i> Ver todos</a>
-            </div>
-            <div class="card-body px-4">
-                <div class="table-responsive">
-                    <table class="table align-middle mb-0">
-                        <thead>
-                            <tr>
-                                <th>Data</th>
-                                <th>Descrição</th>
-                                <th>Categoria</th>
-                                <th>Conta</th>
-                                <th>Tipo</th>
-                                <th class="text-end">Valor</th>
-                                <th class="text-end">Ações</th>
-                            </tr>
-                        </thead>
-                        <tbody id="dashboardTabela"></tbody>
-                    </table>
-                </div>
+                </form>
             </div>
         </section>
     </div>
     
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const dadosGraficoMensal = <%- JSON.stringify(graficoMensal) %>
+        new Chart(document.getElementById("graficoMensal"), {
+            data: {
+                labels: dadosGraficoMensal.labels,
+                datasets: [
+                    {
+                        type: "bar",
+                        label: "Receitas",
+                        data: dadosGraficoMensal.receitas,
+                        backgroundColor: "rgba(25, 135, 84, 0.75)",
+                        borderRadius: 4
+                    },
+                    {
+                        type: "bar",
+                        label: "Despesas",
+                        data: dadosGraficoMensal.despesas,
+                        backgroundColor: "rgba(220, 53, 69, 0.75)",
+                        borderRadius: 4
+                    },
+                    {
+                        type: "line",
+                        label: "Saldo",
+                        data: dadosGraficoMensal.saldo,
+                        borderColor: "#0d6efd",
+                        backgroundColor: "#0d6efd",
+                        tension: 0.25
+                    }
+                ]
+            },
+            options: {
+                maintainAspectRatio: false,
+                responsive: true,
+                interaction: { intersect: false, mode: "index" },
+                scales: {
+                    y: {
+                        ticks: {
+                            callback: valor => new Intl.NumberFormat("pt-BR", {
+                                style: "currency",
+                                currency: "BRL",
+                                maximumFractionDigits: 0
+                            }).format(valor)
+                        }
+                    }
+                }
+            }
+        })
+    </script>
     <%- include("partials/rodape") %>
