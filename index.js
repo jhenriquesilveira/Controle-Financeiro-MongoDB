@@ -114,6 +114,24 @@ app.post('/lancamentos/salvar', async (req, res) => {
     res.redirect("/lancamentos/lst")
 })
 
+// Atualizar
+app.get('/lancamentos/editar/:id', async (req, res) => {
+    const lancamento = await Lancamento.findById(req.params.id)
+    const contas = await Conta.find().sort({ nome: 1 })
+    const categorias = await Categoria.find()
+        .collation({ locale: "pt", strength: 1 })
+        .sort({ nome: 1 })
+    res.render('lancamentos/editar', { lancamento, contas, categorias })
+})
+
+app.post('/lancamentos/atualizar/:id', async (req, res) => {
+    const { descricao, valor, tipo, data, categoria, conta, observacao } = req.body
+    await Lancamento.findByIdAndUpdate(req.params.id,
+        { descricao, valor, tipo, data, categoria, conta, observacao },
+        { runValidators: true })
+    res.redirect('/lancamentos/lst')
+})
+
 app.listen(PORT, ()=>{
     console.log(`Servidor rodando no endereço http://localhost:${PORT}`)
 })

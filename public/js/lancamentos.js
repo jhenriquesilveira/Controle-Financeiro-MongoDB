@@ -22,7 +22,18 @@ selectTipo.addEventListener("change", () => {
     filtrarCategoriasPorTipo(selectTipo, selectCategoria)
 })
 
-document.getElementById("btnNovoLancamento").addEventListener("click", () => {
+// Na página de edição, já filtra as categorias pelo tipo do lançamento
+filtrarCategoriasPorTipo(selectTipo, selectCategoria)
+
+document.querySelectorAll("[data-edit-lancamento]").forEach(botao => {
+    botao.addEventListener("click", () => {
+        const id = botao.dataset.editLancamento
+        window.location.href = `/lancamentos/editar/${id}`
+    })
+})
+
+// O botão "Novo Lançamento" só existe na tela de listagem
+document.getElementById("btnNovoLancamento")?.addEventListener("click", () => {
     document.getElementById("formLancamento").reset()
     // Data de hoje no fuso local (valueAsDate usaria UTC e mostraria o dia seguinte à noite)
     const hoje = new Date()
