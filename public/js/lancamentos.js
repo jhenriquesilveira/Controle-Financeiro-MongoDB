@@ -32,6 +32,25 @@ document.querySelectorAll("[data-edit-lancamento]").forEach(botao => {
     })
 })
 
+document.querySelectorAll("[data-delete-lancamento]").forEach(botao => {
+    botao.addEventListener("click", () => {
+        excluirLancamento(botao.dataset.deleteLancamento)
+    })
+})
+
+async function excluirLancamento(id) {
+    if (!confirm("Deseja realmente excluir este lançamento?")) return
+
+    const resposta = await fetch(`/lancamentos/excluir/${id}`, {
+        method: "POST"
+    })
+    if (!resposta.ok) {
+        alert(await resposta.text())
+        return
+    }
+    window.location.href = "/lancamentos/lst"
+}
+
 // O botão "Novo Lançamento" só existe na tela de listagem
 document.getElementById("btnNovoLancamento")?.addEventListener("click", () => {
     document.getElementById("formLancamento").reset()

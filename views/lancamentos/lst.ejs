@@ -54,10 +54,16 @@
                                             <%= lancamento.valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) %>
                                         </td>
                                         <td class="text-end pe-4">
-                                            <button class="btn btn-sm btn-outline-primary"
+                                            <button class="btn btn-sm btn-outline-primary me-1"
                                                     data-edit-lancamento="<%= lancamento._id %>"
                                                     aria-label="Editar lançamento">
                                                 <i class="bi bi-pencil"></i>
+                                            </button>
+
+                                            <button class="btn btn-sm btn-outline-danger"
+                                                    data-delete-lancamento="<%= lancamento._id %>"
+                                                    aria-label="Excluir lançamento">
+                                                <i class="bi bi-trash"></i>
                                             </button>
                                         </td>
                                     </tr>

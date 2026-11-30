@@ -132,6 +132,12 @@ app.post('/lancamentos/atualizar/:id', async (req, res) => {
     res.redirect('/lancamentos/lst')
 })
 
+//Excluir
+app.post('/lancamentos/excluir/:id', async (req, res) => {
+    await Lancamento.findByIdAndDelete(req.params.id)
+    res.sendStatus(200)
+})
+
 app.listen(PORT, ()=>{
     console.log(`Servidor rodando no endereço http://localhost:${PORT}`)
 })
