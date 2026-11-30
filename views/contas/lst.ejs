@@ -71,7 +71,7 @@
                         <p class="text-secondary mb-1">Saldo atual:</p>
 
                         <h4 class="fw-bold text-primary mb-0">
-                            R$ <%= (conta.saldoInicial || 0).toLocaleString("pt-BR", {
+                            R$ <%= conta.saldoAtual.toLocaleString("pt-BR", {
                                 minimumFractionDigits: 2
                             }) %>
                         </h4>

@@ -1,0 +1,103 @@
+<%- include("../partials/cabecalho") %>
+
+<div class="container mt-3 flex-grow-1 py-4">
+
+    <!-- Cabeçalho -->
+    <div class="mb-4">
+        <div class="d-flex align-items-center mb-2">
+            <i class="bi bi-list-ul fs-2 me-2" aria-hidden="true"></i>
+            <h2 class="fw-bold mb-0">Editar Lançamento</h2>
+        </div>
+        <p class="text-secondary mb-0">
+            Altere os dados da movimentação.
+        </p>
+    </div>
+
+    <% if (erro) { %>
+        <div class="alert alert-danger" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i><%= erro %>
+        </div>
+    <% } %>
+
+    <!-- Formulário -->
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+
+                    <form action="/lancamentos/atualizar/<%= lancamento._id %>" method="POST">
+                        <div class="row g-3">
+                            <div class="col-md-8">
+                                <label class="form-label" for="descricao">Descrição</label>
+                                <input id="descricao" name="descricao" class="form-control"
+                                    value="<%= lancamento.descricao %>" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label" for="valor">Valor (R$)</label>
+                                <input id="valor" name="valor" type="number" min="0.01" step="0.01" class="form-control"
+                                    value="<%= lancamento.valor %>" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label" for="tipo">Tipo</label>
+                                <select id="tipo" name="tipo" class="form-select" required>
+                                    <option value="receita" <%= lancamento.tipo === 'receita' ? 'selected' : '' %>>Receita</option>
+                                    <option value="despesa" <%= lancamento.tipo === 'despesa' ? 'selected' : '' %>>Despesa</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label" for="categoria">Categoria</label>
+                                <select id="categoria" name="categoria" class="form-select" required>
+                                    <option value="">Selecione</option>
+                                    <% categorias.forEach(categoria => { %>
+                                        <option value="<%= categoria._id %>" data-tipo="<%= categoria.tipo %>"
+                                            <%= String(categoria._id) === String(lancamento.categoria) ? 'selected' : '' %>>
+                                            <%= categoria.nome %>
+                                        </option>
+                                    <% }) %>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label" for="conta">Conta</label>
+                                <select id="conta" name="conta" class="form-select" required>
+                                    <option value="">Selecione</option>
+                                    <% contas.forEach(conta => { %>
+                                        <option value="<%= conta._id %>"
+                                            <%= String(conta._id) === String(lancamento.conta) ? 'selected' : '' %>>
+                                            <%= conta.nome %>
+                                        </option>
+                                    <% }) %>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label" for="data">Data</label>
+                                <input id="data" name="data" type="date" class="form-control"
+                                    value="<%= lancamento.data.toISOString().substring(0, 10) %>" required>
+                            </div>
+                            <div class="col-md-8">
+                                <label class="form-label" for="observacao">Observação</label>
+                                <input id="observacao" name="observacao" class="form-control"
+                                    value="<%= lancamento.observacao %>" placeholder="Informação opcional">
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+                            <button type="button" class="btn btn-secondary"
+                                onclick="window.location.href='/lancamentos/lst'">
+                                Cancelar
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-lg me-1"></i>
+                                Salvar alterações
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="/js/lancamentos.js"></script>
+
+<%- include("../partials/rodape") %>

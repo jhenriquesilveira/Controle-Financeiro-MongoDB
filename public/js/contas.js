@@ -41,5 +41,9 @@ async function excluirConta(id) {
     const resposta = await fetch(`/contas/excluir/${id}`, {
         method: "POST"
     })
+    if (!resposta.ok) {
+        alert(await resposta.text())
+        return
+    }
     window.location.href = "/contas/lst"
 }
