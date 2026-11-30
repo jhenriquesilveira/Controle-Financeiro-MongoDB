@@ -18,6 +18,64 @@
             </button>
         </div>
 
+        <!-- Filtros -->
+        <div class="card mb-3">
+            <div class="card-body py-3">
+                <form action="/lancamentos/lst" method="GET">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-lg-3">
+                            <label class="form-label mb-1" for="filtroBusca">Pesquisar</label>
+                            <input id="filtroBusca" name="busca" class="form-control"
+                                placeholder="Descrição ou observação" value="<%= filtros.busca %>">
+                        </div>
+                        <div class="col-md-4 col-lg-2">
+                            <label class="form-label mb-1" for="filtroTipo">Tipo</label>
+                            <select id="filtroTipo" name="tipo" class="form-select" onchange="this.form.submit()">
+                                <option value="">Todos</option>
+                                <option value="receita" <%= filtros.tipo === 'receita' ? 'selected' : '' %>>Receitas</option>
+                                <option value="despesa" <%= filtros.tipo === 'despesa' ? 'selected' : '' %>>Despesas</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 col-lg-2">
+                            <label class="form-label mb-1" for="filtroCategoria">Categoria</label>
+                            <select id="filtroCategoria" name="categoria" class="form-select" onchange="this.form.submit()">
+                                <option value="">Todas</option>
+                                <% categorias.forEach(categoria => { %>
+                                    <option value="<%= categoria._id %>" <%= filtros.categoria === String(categoria._id) ? 'selected' : '' %>>
+                                        <%= categoria.nome %>
+                                    </option>
+                                <% }) %>
+                            </select>
+                        </div>
+                        <div class="col-md-4 col-lg-2">
+                            <label class="form-label mb-1" for="filtroConta">Conta</label>
+                            <select id="filtroConta" name="conta" class="form-select" onchange="this.form.submit()">
+                                <option value="">Todas</option>
+                                <% contas.forEach(conta => { %>
+                                    <option value="<%= conta._id %>" <%= filtros.conta === String(conta._id) ? 'selected' : '' %>>
+                                        <%= conta.nome %>
+                                    </option>
+                                <% }) %>
+                            </select>
+                        </div>
+                        <div class="col-md-6 col-lg-2">
+                            <label class="form-label mb-1" for="filtroMes">Mês/Ano</label>
+                            <input id="filtroMes" name="mes" type="month" class="form-control"
+                                value="<%= filtros.mes %>" onchange="this.form.submit()">
+                        </div>
+                        <div class="col-md-6 col-lg-1 d-flex gap-2">
+                            <button type="submit" class="btn btn-success w-100" aria-label="Pesquisar">
+                                <i class="bi bi-search"></i>
+                            </button>
+                            <a href="/lancamentos/lst" class="btn btn-outline-secondary w-100" aria-label="Limpar filtros" title="Limpar filtros">
+                                <i class="bi bi-arrow-counterclockwise"></i>
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
         <!-- Tabela de lançamentos -->
         <div class="card shadow-sm">
             <div class="card-body p-0">

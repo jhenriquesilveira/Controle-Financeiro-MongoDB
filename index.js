@@ -1,4 +1,5 @@
 import express from "express"
+import mongoose from "mongoose"
 import Conta from "./models/contas.js"
 import Categoria from "./models/categorias.js"
 import Lancamento from "./models/lancamentos.js"
@@ -94,9 +95,38 @@ app.post('/categorias/excluir/:id', async (req, res) => {
 //rotas para LANÇAMENTOS
 //--------------------------------------------------------------------------------------------
 
-//listar
+//listar (com filtros)
 app.get('/lancamentos/lst', async (req, res)=>{
-    const lancamentos = await Lancamento.find()
+    const filtros = {
+        busca: (req.query.busca || '').trim(),
+        tipo: req.query.tipo || '',
+        categoria: req.query.categoria || '',
+        conta: req.query.conta || '',
+        mes: req.query.mes || ''
+    }
+
+    const filtro = {}
+    // Pesquisa por texto na descrição ou na observação (sem diferenciar maiúsculas)
+    if (filtros.busca) {
+        const texto = filtros.busca.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+        filtro.$or = [
+            { descricao: { $regex: texto, $options: "i" } },
+            { observacao: { $regex: texto, $options: "i" } }
+        ]
+    }
+    if (filtros.tipo) filtro.tipo = filtros.tipo
+    if (mongoose.isValidObjectId(filtros.categoria)) filtro.categoria = filtros.categoria
+    if (mongoose.isValidObjectId(filtros.conta)) filtro.conta = filtros.conta
+    // Mês/ano no formato AAAA-MM (vem do <input type="month">)
+    if (/^\d{4}-\d{2}$/.test(filtros.mes)) {
+        const [ano, mes] = filtros.mes.split("-").map(Number)
+        filtro.data = {
+            $gte: new Date(Date.UTC(ano, mes - 1, 1)),
+            $lt: new Date(Date.UTC(ano, mes, 1))
+        }
+    }
+
+    const lancamentos = await Lancamento.find(filtro)
         .populate("categoria")
         .populate("conta")
         .sort({ data: -1 })
@@ -104,7 +134,7 @@ app.get('/lancamentos/lst', async (req, res)=>{
     const categorias = await Categoria.find()
         .collation({ locale: "pt", strength: 1 })
         .sort({ nome: 1 })
-    res.render('lancamentos/lst', { lancamentos, contas, categorias })
+    res.render('lancamentos/lst', { lancamentos, contas, categorias, filtros })
 })
 
 // Cadastrar
