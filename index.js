@@ -1,6 +1,7 @@
 import express from "express"
 import Conta from "./models/contas.js"
 import Categoria from "./models/categorias.js"
+import Lancamento from "./models/lancamentos.js"
 
 const app = express()
 app.use(express.urlencoded({extended: true}))
@@ -87,6 +88,19 @@ app.post('/categorias/atualizar/:id', async (req, res) => {
 app.post('/categorias/excluir/:id', async (req, res) => {
     await Categoria.findByIdAndDelete(req.params.id)
      res.sendStatus(200);
+})
+
+//--------------------------------------------------------------------------------------------
+//rotas para LANÇAMENTOS
+//--------------------------------------------------------------------------------------------
+
+//listar
+app.get('/lancamentos/lst', async (req, res)=>{
+    const lancamentos = await Lancamento.find()
+        .populate("categoria")
+        .populate("conta")
+        .sort({ data: -1 })
+    res.render('lancamentos/lst', { lancamentos })
 })
 
 app.listen(PORT, ()=>{
