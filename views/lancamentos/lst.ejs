@@ -13,6 +13,9 @@
                     Cadastre, pesquise, edite ou exclua movimentações.
                 </p>
             </div>
+            <button type="button" class="btn btn-success" id="btnNovoLancamento">
+                <i class="bi bi-plus-lg me-1"></i> Novo Lançamento
+            </button>
         </div>
 
         <!-- Tabela de lançamentos -->
@@ -66,5 +69,73 @@
         </div>
     </div>
 </main>
+
+<!-- Modal de inclusão -->
+<div class="modal fade" id="modalLancamento" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <form action="/lancamentos/salvar" method="POST" id="formLancamento">
+                <div class="modal-header">
+                    <h5 class="modal-title">Novo lançamento</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-8">
+                            <label class="form-label" for="descricao">Descrição</label>
+                            <input id="descricao" name="descricao" class="form-control" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label" for="valor">Valor (R$)</label>
+                            <input id="valor" name="valor" type="number" min="0.01" step="0.01" class="form-control" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label" for="tipo">Tipo</label>
+                            <select id="tipo" name="tipo" class="form-select" required>
+                                <option value="">Selecione</option>
+                                <option value="receita">Receita</option>
+                                <option value="despesa">Despesa</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label" for="categoria">Categoria</label>
+                            <select id="categoria" name="categoria" class="form-select" required>
+                                <option value="">Selecione</option>
+                                <% categorias.forEach(categoria => { %>
+                                    <option value="<%= categoria._id %>" data-tipo="<%= categoria.tipo %>"><%= categoria.nome %></option>
+                                <% }) %>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label" for="conta">Conta</label>
+                            <select id="conta" name="conta" class="form-select" required>
+                                <option value="">Selecione</option>
+                                <% contas.forEach(conta => { %>
+                                    <option value="<%= conta._id %>"><%= conta.nome %></option>
+                                <% }) %>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label" for="data">Data</label>
+                            <input id="data" name="data" type="date" class="form-control" required>
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label" for="observacao">Observação</label>
+                            <input id="observacao" name="observacao" class="form-control" placeholder="Informação opcional">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-check-lg me-1"></i> Salvar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="/js/lancamentos.js"></script>
 
 <%- include("../partials/rodape") %>

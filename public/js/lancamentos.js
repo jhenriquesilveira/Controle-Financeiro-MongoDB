@@ -1,0 +1,36 @@
+// Mostra apenas as categorias do tipo selecionado (receita ou despesa)
+function filtrarCategoriasPorTipo(selectTipo, selectCategoria) {
+    const tipo = selectTipo.value
+
+    selectCategoria.querySelectorAll("option[data-tipo]").forEach(opcao => {
+        const mostrar = tipo === "" || opcao.dataset.tipo === tipo
+        opcao.hidden = !mostrar
+        opcao.disabled = !mostrar
+    })
+
+    // Se a categoria escolhida não for do tipo atual, limpa a seleção
+    const selecionada = selectCategoria.selectedOptions[0]
+    if (selecionada && selecionada.disabled) {
+        selectCategoria.value = ""
+    }
+}
+
+const selectTipo = document.getElementById("tipo")
+const selectCategoria = document.getElementById("categoria")
+
+selectTipo.addEventListener("change", () => {
+    filtrarCategoriasPorTipo(selectTipo, selectCategoria)
+})
+
+document.getElementById("btnNovoLancamento").addEventListener("click", () => {
+    document.getElementById("formLancamento").reset()
+    // Data de hoje no fuso local (valueAsDate usaria UTC e mostraria o dia seguinte à noite)
+    const hoje = new Date()
+    hoje.setMinutes(hoje.getMinutes() - hoje.getTimezoneOffset())
+    document.getElementById("data").value = hoje.toISOString().substring(0, 10)
+    filtrarCategoriasPorTipo(selectTipo, selectCategoria)
+    //código para abrir o modal via programação
+    const modalElemento = document.getElementById("modalLancamento")
+    const modal = new bootstrap.Modal(modalElemento)
+    modal.show()
+})

@@ -100,7 +100,18 @@ app.get('/lancamentos/lst', async (req, res)=>{
         .populate("categoria")
         .populate("conta")
         .sort({ data: -1 })
-    res.render('lancamentos/lst', { lancamentos })
+    const contas = await Conta.find().sort({ nome: 1 })
+    const categorias = await Categoria.find()
+        .collation({ locale: "pt", strength: 1 })
+        .sort({ nome: 1 })
+    res.render('lancamentos/lst', { lancamentos, contas, categorias })
+})
+
+// Cadastrar
+app.post('/lancamentos/salvar', async (req, res) => {
+    const { descricao, valor, tipo, data, categoria, conta, observacao } = req.body
+    await Lancamento.create({ descricao, valor, tipo, data, categoria, conta, observacao })
+    res.redirect("/lancamentos/lst")
 })
 
 app.listen(PORT, ()=>{
