@@ -25,5 +25,9 @@ async function excluirCategoria(id) {
     const resposta = await fetch(`/categorias/excluir/${id}`, {
         method: "POST"
     })
+    if (!resposta.ok) {
+        alert(await resposta.text())
+        return
+    }
     window.location.href = "/categorias/lst"
 }
